@@ -3,8 +3,8 @@ from models.task import Task
 from utils.date_calc import calculate_next_run_date  # <-- ДОБАВИТЬ ИМПОРТ
 
 class RecurringTask(Task):
-    def __init__(self, title: str, interval_days: int, next_run: datetime, description: str = "", priority: int = 1):
-        super().__init__(title, description, priority)
+    def __init__(self, title: str, interval_days: int, next_run: datetime, description: str = "", priority: int = 1, task_id: int | None = None):
+        super().__init__(title, description, priority, task_id)
         self._interval = interval_days
         self._next_run = next_run
 

@@ -4,14 +4,26 @@ from models.itask import ITask
 class Task(ITask):
     _id_counter = 1
 
-    def __init__(self, title: str, description: str = "", priority: int = 1):
-        self._id = Task._id_counter
-        Task._id_counter += 1
+    def __init__(self, title: str, description: str = "", priority: int = 1, task_id: int | None = None):
+        if task_id is None:
+            # New task: take the next free ID.
+            self._id = Task._id_counter
+            Task._id_counter += 1
+        else:
+            # Restored task (e.g. loaded from file): keep its ID and make sure
+            # new tasks never get an ID that is already taken.
+            self._id = task_id
+            Task.reserve_ids_up_to(task_id)
 
         self._title = title
         self._description = description
         self._priority = priority
         self._completed = False
+
+    @classmethod
+    def reserve_ids_up_to(cls, max_id: int) -> None:
+        """Make sure the next new task gets an ID greater than max_id."""
+        cls._id_counter = max(cls._id_counter, max_id + 1)
 
     def get_id(self) -> int:
         return self._id
