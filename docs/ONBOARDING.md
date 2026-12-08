@@ -32,7 +32,7 @@ Only one Part I project was taken over. Other members' Part I projects are not m
 | Python version | `python --version` | 3.14.2 |
 | Modules import | `python -c "import task_manager"` | OK |
 | CLI starts, load, list, exit | `python main.py` → `9` `tasks.json` → `4` → `0` | OK (needs a UTF-8 console, see D3) |
-| Streamlit UI | `pip install -r requirements.txt` then `streamlit run app.py` | _to be verified by the team_ |
+| Streamlit UI | `pip install -r requirements.txt` then `streamlit run app.py` | OK, dashboard opens (verified by Andris in PR #1 review) |
 
 ## 4. Known defects and gaps (at baseline)
 
