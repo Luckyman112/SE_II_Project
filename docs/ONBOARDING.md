@@ -60,7 +60,7 @@ The course roles are architecture, frontend/client, backend/domain, testing and 
 | Sergejs Kravecs | @Luckyman112 | Architecture + delivery coordination (ADRs, contracts, releases, repo settings) |
 | Aleksandr Sahilcenoks | @aleksandrsahilcenoks | Backend/domain (models, storage, business logic) |
 | Andris Zaicevs | @l0ck3r4c0d3 | Testing + CI (test harness, requirement-derived tests, checks) |
-| Evgenijs Pitkevics | _account pending_ | Frontend/client (CLI + Streamlit) |
+| Evgenijs Pitkevics | @Snortpickle | Frontend/client (CLI + Streamlit) |
 
 ### Cross-review pairs
 
@@ -76,8 +76,6 @@ Reviews form a ring, so every member reviews exactly one other member and is rev
 ```
 Sergejs ──reviews──▶ Evgenijs ──reviews──▶ Aleksandr ──reviews──▶ Andris ──reviews──▶ Sergejs
 ```
-
-**Until Evgenijs has repository access:** Sergejs reviews Aleksandr's PRs and also covers urgent frontend/client work. Evgenijs takes over both once he has been invited.
 
 Each PR needs one approval from the listed reviewer before merge. If the reviewer is unavailable for more than 2 days, any other member may review, and the PR description says so.
 
