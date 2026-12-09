@@ -1,19 +1,57 @@
-# Project Roadmap
+# Project Roadmap (SE II)
 
-## Phase 1: Core Architecture & MVP (Current State)
-- [x] Define abstract base classes (`ITask`, `Task`) and concrete implementations (`SimpleTask`, `DeadlineTask`, `RecurringTask`).
-- [x] Implement Factory Method for dynamic task instantiation.
-- [x] Implement Strategy Pattern for task sorting (Name, Priority, Due Date).
-- [x] Implement Observer Pattern for deadline notifications.
-- [x] JSON file persistence (Save/Load).
-- [x] Interactive CLI Menu.
+The Part I roadmap is kept in the git history (tag `baseline-part1`).
 
-## Phase 2: Polish & AI-Harness Preparation
-- [x] Define `AGENTS.md` to establish strict coding boundaries for LLMs.
-- [ ] Refactor complex calculations (e.g., date math) into strict Pure Functions.
-- [ ] Add comprehensive `unittest` coverage for all core logic.
+Each milestone matches a course assignment and a GitHub milestone. Later milestones depend on the results of earlier ones (H4 builds on H3 feedback, H6 on the H5 release), so their details are planned when the previous milestone is done.
 
-## Phase 3: Future Releases (Post-MVP)
-- [ ] **AI Task Prioritization:** Use local AI/LLM API to suggest which task to do next based on text analysis of the description.
-- [ ] **Sub-tasks:** Allow tasks to have a nested list of smaller sub-tasks.
-- [ ] **Export to CSV/Markdown:** Generate reports of completed tasks for external use.
+## H1: Architecture, Contract and Baseline
+
+Need: edit an existing task (issue #2).
+
+- [x] Onboarding: baseline, defects, roles, policies (PR #1)
+- [x] README setup fixed, D9 (PR #3)
+- [x] ADR 001 and behaviour contract for editing (#4, PR #9)
+- [x] Stable task IDs, D5 (#6, PR #11)
+- [ ] Test harness and baseline tests, D8 (#5): Andris
+- [ ] UI flow for editing (#8): Evgenijs
+
+## H2: Usable Increment and Reproducible Environment
+
+Goal: editing works in CLI and Streamlit according to ADR 001.
+
+| Work | Owner |
+|---|---|
+| `TaskManager.edit_task` with validation and exceptions (contract C1–C11) | Aleksandr |
+| Tests for contract C1–C11 | Andris |
+| CLI menu item and Streamlit edit form with success and failure messages | Evgenijs |
+| Reproducible setup (pinned dependencies, run instructions verified on a clean environment), CI running the tests | Sergejs, Andris |
+
+## H3: Verified Early Release
+
+Goal: test the H2 increment against requirement-derived expectations, check test sensitivity, publish release `v0.1.0` and record feedback.
+
+Owners: Andris (tests), Sergejs (release and feedback collection). Details are planned after H2.
+
+## H4: Feedback, State and Integration Assurance
+
+Goal: one improvement chosen from H3 feedback, a verified state invariant, and compatibility with earlier `tasks.json` files.
+
+Details are planned after the H3 feedback is in.
+
+## H5: Operational Release and Recovery
+
+Goal: operational release, acceptance and trust boundary, application rollback and data restoration in an isolated environment.
+
+Owner: Sergejs (release and recovery), with the whole team for acceptance.
+
+## H6: Maintenance, Handover and Retirement
+
+Goal: one small change after H5, regression and handover check, retire an old test target while keeping history and data, one evidence-based improvement.
+
+## Candidate backlog (not scheduled)
+
+- D1–D3: input and console crashes in the CLI
+- D4: description lost on save
+- D6, D7: Streamlit persistence, delete and date sort
+- D10: replace committed `tasks.json` with a synthetic fixture
+- D11: loading changes completed recurring tasks
