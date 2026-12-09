@@ -4,7 +4,7 @@
 - **Date:** 2026-12-08
 - **Owner:** Sergejs Kravecs (architecture)
 - **Agreed by:** the team
-- **Related:** issue #1 (feature), #2 (this ADR), #4 (stable IDs), #6 (UI flow)
+- **Related:** issue #2 (feature), #4 (this ADR), #6 (stable IDs, done in PR #11), #8 (UI flow)
 
 ## Context
 
@@ -69,5 +69,5 @@ Every failure leaves the task exactly as it was.
 - One place to implement and test the rules: `TaskManager.edit_task`.
 - Two error styles live side by side: older methods return `bool`, `edit_task` raises exceptions. New ID-based operations should follow the exception style.
 - In Streamlit, edits last only for the browser session until D6 (no persistence in the UI) is fixed.
-- **Precondition:** editing by ID is only reliable once IDs are stable across save and load (D5, issue #4).
-- Test cases follow directly from contract rows C1–C11 (testing role, issue #3). UI success and failure messages follow from C6–C11 (frontend role, issue #6).
+- **Precondition:** editing by ID is only reliable once IDs are stable across save and load (D5, issue #6). Fixed in PR #11.
+- Test cases follow directly from contract rows C1–C11 (testing role, issue #5). UI success and failure messages follow from C6–C11 (frontend role, issue #8).
