@@ -31,6 +31,14 @@ class Task(ITask):
     def get_title(self) -> str:
         return self._title
 
+    def set_title(self, title: str) -> None:
+        """Change the title. Validation is done by TaskManager.edit_task."""
+        self._title = title
+
+    def set_priority(self, priority: int) -> None:
+        """Change the priority. Validation is done by TaskManager.edit_task."""
+        self._priority = priority
+
     def is_completed(self) -> bool:
         return self._completed
 
