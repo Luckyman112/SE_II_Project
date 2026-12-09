@@ -2,8 +2,8 @@ from datetime import datetime
 from models.task import Task
 
 class DeadlineTask(Task):
-    def __init__(self, title: str, due_date: datetime, description: str = "", priority: int = 1):
-        super().__init__(title, description, priority)
+    def __init__(self, title: str, due_date: datetime, description: str = "", priority: int = 1, task_id: int | None = None):
+        super().__init__(title, description, priority, task_id)
         self._due_date = due_date
 
     def get_due_date(self) -> datetime:
