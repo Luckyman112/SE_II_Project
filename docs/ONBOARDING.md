@@ -48,8 +48,11 @@ Only one Part I project was taken over. Other members' Part I projects are not m
 | D8 | No automated tests and no CI. | — | High (prerequisite) |
 | D9 | README says "standard library only", but `requirements.txt` needs `streamlit`. Install steps are outdated. | `README.md` | Low |
 | D10 | `tasks.json` with sample user data is committed to the repository. | repo root | Low |
+| D11 | Loading a completed `RecurringTask` calls `mark_completed()`, which moves its next run date forward. Loading a file changes the data. Found during D5 work. | `storage/file_storage.py`, `models/recurring_task.py` | Medium |
 
 **Prerequisite repairs before feature scope grows:** D8 (basic test harness) and D9 (correct setup instructions). D1, D2 and D3 are candidates for the first fixes.
+
+**Fixed so far:** D5 (PR #11), D9 (PR #3). The table above stays as the baseline record. Progress is tracked in issues.
 
 ## 5. Members, accounts and roles
 
@@ -82,9 +85,21 @@ Each PR needs one approval from the listed reviewer before merge. If the reviewe
 ## 6. Working agreement
 
 - **Branching:** `main` is protected. Work goes in `feature/<area>-<short-name>` or `fix/<id>-<short-name>` branches and is merged through a PR with 1 approval and all conversations resolved.
-- **Merging:** use a merge commit (not squash), so individual authorship stays visible.
-- **Issues:** every PR links its issue (`Closes #N`).
-- **Communication:** _team chat channel: to be filled in_. Decisions that affect architecture are recorded as ADRs in `docs/decisions/`.
+- **Merging:** use a merge commit (not squash), so individual authorship stays visible. After approval, the author or the delivery coordinator merges. Merge commit format:
+
+  ```text
+  Merge PR #<n>: <PR title>
+
+  Author: <Name> (@<login>)
+  Reviewed-by: <Name> (@<login>)
+
+  Closes #<issue>
+  ```
+
+  Delete the branch after merging.
+- **Issues:** every PR links its issue (`Closes #N`). Issues and PRs share one number sequence, so always copy the number from the created issue instead of guessing it.
+- **PR hygiene:** the author assigns themselves, requests the reviewer from §5, and sets a label and the current milestone (H1–H6).
+- **Communication:** team Discord server for daily coordination. Anything that must be traceable (decisions, review feedback, task scope) goes into GitHub issues and PRs, not only Discord. Decisions that affect architecture are recorded as ADRs in `docs/decisions/`.
 
 ## 7. Secret and data policy
 
