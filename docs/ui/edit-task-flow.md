@@ -1,7 +1,7 @@
 # UI flow: editing a task
 
-- **Owner:** Evgenijs Pitkevics (frontend/client)
-- **Related:** issue #6 (this flow), #1 (feature), ADR 001 (`docs/decisions/001-task-editing.md`)
+- **Owner:** Jevgenijs Pitkevičs (frontend/client)
+- **Related:** issue #8 (this flow), #2 (feature), ADR 001 (`docs/decisions/001-task-editing.md`)
 
 This describes what the user sees when editing a task. Both interfaces call `TaskManager.edit_task(...)` and show its result. They do not validate input themselves (ADR 001, decision 2).
 
