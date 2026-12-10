@@ -12,8 +12,8 @@ Need: edit an existing task (issue #2).
 - [x] README setup fixed, D9 (PR #3)
 - [x] ADR 001 and behaviour contract for editing (#4, PR #9)
 - [x] Stable task IDs, D5 (#6, PR #11)
-- [ ] Test harness and baseline tests, D8 (#5): Andris
-- [ ] UI flow for editing (#8): Evgenijs
+- [x] Test harness and baseline tests, D8 (#5, PR #20)
+- [ ] UI flow for editing (#8): Jevgenijs
 
 ## H2: Usable Increment and Reproducible Environment
 
@@ -21,9 +21,9 @@ Goal: editing works in CLI and Streamlit according to ADR 001.
 
 | Work | Owner |
 |---|---|
-| `TaskManager.edit_task` with validation and exceptions (contract C1–C11) | Aleksandr |
+| `TaskManager.edit_task` with validation and exceptions (contract C1–C11) | Aleksandrs |
 | Tests for contract C1–C11 | Andris |
-| CLI menu item and Streamlit edit form with success and failure messages | Evgenijs |
+| CLI menu item and Streamlit edit form with success and failure messages | Jevgenijs |
 | Reproducible setup (pinned dependencies, run instructions verified on a clean environment), CI running the tests | Sergejs, Andris |
 
 ## H3: Verified Early Release
