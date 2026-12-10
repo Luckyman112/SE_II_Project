@@ -84,6 +84,15 @@ streamlit run app.py
 
 Tasks in the dashboard live only for the browser session. They are not saved to disk yet (known defect D6).
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Tests marked `xfail` describe known defects (see `docs/ONBOARDING.md` §4). They are expected to fail until the defect is fixed. Once it is fixed, pytest reports them as failing too, as a reminder to remove the marker.
+
 ## Project structure
 
 ```
@@ -96,6 +105,7 @@ strategies/              Sort strategies (name, priority, date)
 storage/file_storage.py  JSON persistence
 utils/date_calc.py       Next run date calculation for recurring tasks
 singletons/logger.py     Singleton logger
+tests/                   pytest test suite
 docs/                    Onboarding, requirements, architecture, plans
 ```
 
