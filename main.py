@@ -6,6 +6,62 @@ from factories.task_factory import TaskFactory
 from strategies.sort_by_name import SortByName
 from strategies.sort_by_priority import SortByPriority
 from strategies.sort_by_date import SortByDate
+from models.deadline_task import DeadlineTask
+from models.errors import TaskNotFoundError, ValidationError
+
+DATE_FORMAT = "%Y-%m-%d %H:%M"
+
+
+def edit_task_cli(manager: TaskManager, read=input, write=print) -> None:
+    """Menu item 10. Flow: docs/ui/edit-task-flow.md. Validation lives in TaskManager.edit_task."""
+    raw_id = read("Task ID: ").strip()
+    try:
+        task_id = int(raw_id)
+    except ValueError:
+        write(f"Task #{raw_id} not found.")
+        return
+
+    try:
+        # No fields passed: only checks that the task exists and is open (contract C5, C6, C10).
+        manager.edit_task(task_id)
+    except (TaskNotFoundError, ValidationError) as e:
+        write(str(e))
+        return
+
+    task = next(t for t in manager.get_all_tasks() if t.get_id() == task_id)
+    changes = {}
+
+    title = read(f"Title [{task.get_title()}]: ").strip()
+    if title:
+        changes["title"] = title
+
+    priority = read(f"Priority [{getattr(task, '_priority', 1)}]: ").strip()
+    if priority:
+        try:
+            changes["priority"] = int(priority)
+        except ValueError:
+            write("Priority must be a whole number of 1 or more.")
+            return
+
+    if isinstance(task, DeadlineTask):
+        current = task.get_due_date().strftime(DATE_FORMAT)
+        due = read(f"Due date (YYYY-MM-DD HH:MM) [{current}]: ").strip()
+        if due:
+            try:
+                changes["due_date"] = datetime.strptime(due, DATE_FORMAT)
+            except ValueError:
+                write("Use the format YYYY-MM-DD HH:MM.")
+                return
+
+    if not changes:
+        return
+    try:
+        manager.edit_task(task_id, **changes)
+    except (TaskNotFoundError, ValidationError) as e:
+        write(str(e))
+        return
+    write(f"Task #{task_id} updated.")
+
 
 def print_menu():
     print()
@@ -19,6 +75,7 @@ def print_menu():
     print("7) Изменить стратегию сортировки")
     print("8) Сохранить задачи в файл")
     print("9) Загрузить задачи из файла")
+    print("10) Edit task")
     print("0) Выход")
     print("==============================\n")
 
@@ -109,6 +166,10 @@ def main():
             manager.load_from_file(fname)
             print()
             print(f"Задачи загружены из {fname}.\n")
+
+        elif choice == "10":
+            edit_task_cli(manager)
+            print()
 
         elif choice == "0":
             print()
