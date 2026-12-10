@@ -17,7 +17,7 @@ class FileStorageManager:
                 "id": t.get_id(),
                 "title": t.get_title(),
                 "is_completed": t.is_completed(),
-                "priority": getattr(t, "_priority", 1),
+                "priority": t.get_priority(),
                 "type": ttype
             }
             if ttype == "SimpleTask":
@@ -27,7 +27,7 @@ class FileStorageManager:
                 data.append(base)
             elif ttype == "RecurringTask":
                 rd = t.get_due_date()
-                base["interval_days"] = getattr(t, "_interval", 1)
+                base["interval_days"] = t.get_interval()
                 base["next_run"] = rd.strftime("%Y-%m-%d")
                 data.append(base)
         with open(filename, "w", encoding="utf-8") as f:

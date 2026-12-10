@@ -11,6 +11,10 @@ class RecurringTask(Task):
     def get_due_date(self) -> datetime:
         return self._next_run
 
+    def get_interval(self) -> int:
+        """Returns the repeat interval in days."""
+        return self._interval
+
     def mark_completed(self) -> None:
         """Перезапланировать на следующий период используя чистую функцию."""
         # Вызываем чистую функцию без побочных эффектов
