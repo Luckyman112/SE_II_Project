@@ -9,6 +9,10 @@ class DeadlineTask(Task):
     def get_due_date(self) -> datetime:
         return self._due_date
 
+    def set_due_date(self, due_date: datetime) -> None:
+        """Change the due date. Validation is done by TaskManager.edit_task."""
+        self._due_date = due_date
+
     def get_info(self) -> str:
         base_info = super().get_info()
         due_str = self._due_date.strftime("%Y-%m-%d %H:%M")
