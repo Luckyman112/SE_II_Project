@@ -91,6 +91,8 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
+GitHub Actions runs the same tests on every pull request and on `main`, with Python 3.10 and 3.14 (`.github/workflows/tests.yml`). Dependency versions are pinned in `requirements.txt` and `requirements-dev.txt`.
+
 Tests marked `xfail` describe known defects (see `docs/ONBOARDING.md` §4). They are expected to fail until the defect is fixed. Once it is fixed, pytest reports them as failing too, as a reminder to remove the marker.
 
 ## Project structure
