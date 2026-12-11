@@ -13,24 +13,27 @@ Need: edit an existing task (issue #2).
 - [x] ADR 001 and behaviour contract for editing (#4, PR #9)
 - [x] Stable task IDs, D5 (#6, PR #11)
 - [x] Test harness and baseline tests, D8 (#5, PR #20)
-- [ ] UI flow for editing (#8): Jevgenijs
+- [x] UI flow for editing (#8, PR #46)
 
 ## H2: Usable Increment and Reproducible Environment
 
 Goal: editing works in CLI and Streamlit according to ADR 001.
 
-| Work | Owner |
-|---|---|
-| `TaskManager.edit_task` with validation and exceptions (contract C1–C11) | Aleksandrs |
-| Tests for contract C1–C11 | Andris |
-| CLI menu item and Streamlit edit form with success and failure messages | Jevgenijs |
-| Reproducible setup (pinned dependencies, run instructions verified on a clean environment), CI running the tests | Sergejs, Andris |
+- [x] `TaskManager.edit_task` with validation and exceptions, contract C1–C11 (#16, PR #21): Aleksandrs
+- [x] Tests for contract C1–C11 (#17): Andris
+- [x] CLI menu item and Streamlit edit form (#18, PR #48): Jevgenijs
+- [x] Pinned dependencies and CI running the tests (#19, PR #22): Sergejs, Andris
+- [x] D11: loading keeps completed recurring tasks unchanged (#15, PR #47): Aleksandrs
 
 ## H3: Verified Early Release
 
 Goal: test the H2 increment against requirement-derived expectations, check test sensitivity, publish release `v0.1.0` and record feedback.
 
-Owners: Andris (tests), Sergejs (release and feedback collection). Details are planned after H2.
+- [x] Tests derived from requirements R1–R6 (#26): Andris
+- [x] CLI tests for R7, R8 (#27): Jevgenijs
+- [x] Test report: coverage gaps and test sensitivity (#28): Andris
+- [ ] Release `v0.1.0` following the runbook (#29): Sergejs
+- [ ] Feedback from at least two people who did not write the feature (#30): Sergejs
 
 ## H4: Feedback, State and Integration Assurance
 
@@ -54,4 +57,3 @@ Goal: one small change after H5, regression and handover check, retire an old te
 - D4: description lost on save
 - D6, D7: Streamlit persistence, delete and date sort
 - D10: replace committed `tasks.json` with a synthetic fixture
-- D11: loading changes completed recurring tasks
