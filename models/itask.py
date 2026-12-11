@@ -13,6 +13,16 @@ class ITask(ABC):
         pass
 
     @abstractmethod
+    def get_description(self) -> str:
+        """Returns the task description (may be empty)."""
+        pass
+
+    @abstractmethod
+    def get_priority(self) -> int:
+        """Returns the priority: 1 is the highest."""
+        pass
+
+    @abstractmethod
     def is_completed(self) -> bool:
         """Проверяет, завершена ли задача."""
         pass
