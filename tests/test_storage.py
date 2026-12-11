@@ -29,7 +29,7 @@ def test_round_trip_keeps_type_title_priority_and_status(path):
 
     assert [type(t).__name__ for t in loaded] == ["SimpleTask", "DeadlineTask", "RecurringTask"]
     assert [t.get_title() for t in loaded] == ["Read", "Report", "Backup"]
-    assert [t._priority for t in loaded] == [2, 1, 1]
+    assert [t.get_priority() for t in loaded] == [2, 1, 1]
     assert [t.is_completed() for t in loaded] == [True, False, False]
     assert loaded[1].get_due_date() == datetime(2026, 12, 20, 18, 0)
     assert loaded[2].get_due_date() == datetime(2026, 12, 1)
@@ -80,12 +80,29 @@ def test_load_missing_file_raises(tmp_path):
 def test_description_survives_save_and_load(path):
     task = TaskFactory.create_task("simple", title="Read", description="chapter 3")
     loaded = save_and_load([task], path)
-    assert loaded[0]._description == "chapter 3"
+    assert loaded[0].get_description() == "chapter 3"
 
 
-@pytest.mark.xfail(strict=True, reason="D11: loading reschedules completed recurring tasks")
 def test_loading_does_not_change_completed_recurring_task(path):
+    """D11: loading must not reschedule a recurring task."""
     task = TaskFactory.create_task("recurring", title="Backup", interval_days=7, next_run=datetime(2026, 12, 1))
     task._completed = True
     loaded = save_and_load([task], path)
     assert loaded[0].get_due_date() == datetime(2026, 12, 1)
+    assert loaded[0].is_completed() is True
+
+
+def test_save_load_save_gives_identical_file(path, tmp_path):
+    """Loading and saving again must not change any data."""
+    simple = TaskFactory.create_task("simple", title="Read", priority=2)
+    simple.mark_completed()
+    recurring = TaskFactory.create_task("recurring", title="Backup", interval_days=7, next_run=datetime(2026, 12, 1))
+    recurring._completed = True
+    deadline = TaskFactory.create_task("deadline", title="Report", due_date=datetime(2026, 12, 20, 18, 0))
+    FileStorageManager().save(path, [simple, recurring, deadline])
+
+    second = str(tmp_path / "second.json")
+    FileStorageManager().save(second, FileStorageManager().load(path))
+
+    with open(path, encoding="utf-8") as a, open(second, encoding="utf-8") as b:
+        assert json.load(a) == json.load(b)

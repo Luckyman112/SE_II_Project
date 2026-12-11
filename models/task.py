@@ -31,6 +31,12 @@ class Task(ITask):
     def get_title(self) -> str:
         return self._title
 
+    def get_description(self) -> str:
+        return self._description
+
+    def get_priority(self) -> int:
+        return self._priority
+
     def set_title(self, title: str) -> None:
         """Change the title. Validation is done by TaskManager.edit_task."""
         self._title = title
@@ -38,6 +44,14 @@ class Task(ITask):
     def set_priority(self, priority: int) -> None:
         """Change the priority. Validation is done by TaskManager.edit_task."""
         self._priority = priority
+
+    def restore_completed(self, completed: bool) -> None:
+        """Set the completion state read from storage.
+
+        Unlike mark_completed(), this has no side effects: a recurring task is
+        not rescheduled. Loading a file must not change the data (D11).
+        """
+        self._completed = completed
 
     def is_completed(self) -> bool:
         return self._completed

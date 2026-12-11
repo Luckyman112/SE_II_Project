@@ -29,6 +29,22 @@ def test_creates_recurring_task():
     assert task.get_due_date() == next_run
 
 
+@pytest.mark.parametrize("task_type, extra", [
+    ("simple", {}),
+    ("deadline", {"due_date": datetime(2026, 12, 20)}),
+    ("recurring", {"interval_days": 3, "next_run": datetime(2026, 12, 1)}),
+])
+def test_public_getters_for_every_task_type(task_type, extra):
+    task = TaskFactory.create_task(task_type, title="x", description="notes", priority=4, **extra)
+    assert task.get_priority() == 4
+    assert task.get_description() == "notes"
+
+
+def test_recurring_task_exposes_interval():
+    task = TaskFactory.create_task("recurring", title="x", interval_days=3, next_run=datetime(2026, 12, 1))
+    assert task.get_interval() == 3
+
+
 def test_type_name_is_case_insensitive():
     assert isinstance(TaskFactory.create_task("SIMPLE", title="x"), SimpleTask)
 
