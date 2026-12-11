@@ -52,7 +52,7 @@ Only one Part I project was taken over. Other members' Part I projects are not m
 
 **Prerequisite repairs before feature scope grows:** D8 (basic test harness) and D9 (correct setup instructions). D1, D2 and D3 are candidates for the first fixes.
 
-**Fixed so far:** D5 (PR #11), D9 (PR #3). The table above stays as the baseline record. Progress is tracked in issues.
+**Fixed so far:** D5 (PR #11), D8 (PR #20, PR #22), D9 (PR #3), D11 (PR #47). The table above stays as the baseline record. Progress is tracked in issues.
 
 ## 5. Members, accounts and roles
 
