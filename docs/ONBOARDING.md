@@ -61,9 +61,9 @@ The course roles are architecture, frontend/client, backend/domain, testing and 
 | Member | GitHub | Role |
 |---|---|---|
 | Sergejs Kravecs | @Luckyman112 | Architecture + delivery coordination (ADRs, contracts, releases, repo settings) |
-| Aleksandr Sahilcenoks | @aleksandrsahilcenoks | Backend/domain (models, storage, business logic) |
+| Aleksandrs Ahilcenoks | @aleksandrsahilcenoks | Backend/domain (models, storage, business logic) |
 | Andris Zaicevs | @l0ck3r4c0d3 | Testing + CI (test harness, requirement-derived tests, checks) |
-| Evgenijs Pitkevics | @Snortpickle | Frontend/client (CLI + Streamlit) |
+| Jevgenijs Pitkevičs | @Snortpickle | Frontend/client (CLI + Streamlit) |
 
 ### Cross-review pairs
 
@@ -72,12 +72,12 @@ Reviews form a ring, so every member reviews exactly one other member and is rev
 | PR author | Reviewer |
 |---|---|
 | Sergejs | Andris |
-| Andris | Aleksandr |
-| Aleksandr | Evgenijs |
-| Evgenijs | Sergejs |
+| Andris | Aleksandrs |
+| Aleksandrs | Jevgenijs |
+| Jevgenijs | Sergejs |
 
 ```
-Sergejs ──reviews──▶ Evgenijs ──reviews──▶ Aleksandr ──reviews──▶ Andris ──reviews──▶ Sergejs
+Sergejs ──reviews──▶ Jevgenijs ──reviews──▶ Aleksandrs ──reviews──▶ Andris ──reviews──▶ Sergejs
 ```
 
 Each PR needs one approval from the listed reviewer before merge. If the reviewer is unavailable for more than 2 days, any other member may review, and the PR description says so.
