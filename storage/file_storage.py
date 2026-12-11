@@ -47,20 +47,17 @@ class FileStorageManager:
             ttype = item.get("type")
             if ttype == "SimpleTask":
                 t = SimpleTask(item["title"], "", item["priority"], task_id)
-                if item["is_completed"]:
-                    t.mark_completed()
+                t.restore_completed(item["is_completed"])
                 tasks.append(t)
             elif ttype == "DeadlineTask":
                 due = datetime.strptime(item["due_date"], "%Y-%m-%d %H:%M")
                 t = DeadlineTask(item["title"], due, "", item["priority"], task_id)
-                if item["is_completed"]:
-                    t.mark_completed()
+                t.restore_completed(item["is_completed"])
                 tasks.append(t)
             elif ttype == "RecurringTask":
                 next_run = datetime.strptime(item["next_run"], "%Y-%m-%d")
                 t = RecurringTask(item["title"], item["interval_days"], next_run, "", item["priority"], task_id)
-                if item["is_completed"]:
-                    t.mark_completed()
+                t.restore_completed(item["is_completed"])
                 tasks.append(t)
         return tasks
 
