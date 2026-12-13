@@ -52,10 +52,16 @@ git pull
 Before installing a new version, back up the task file:
 
 ```powershell
-Copy-Item tasks.json "tasks.backup-$(Get-Date -Format yyyyMMdd-HHmmss).json"
+python scripts/task_data.py backup tasks.json
 ```
 
-The backup is a plain copy, so it can be opened and checked in any editor.
+This writes `backups/tasks-YYYYMMDD-HHMMSS.json`, but only if `tasks.json` loads with the application's own loader, so a damaged file is never mistaken for a good backup. The backup is a plain copy and can be opened in any editor. `backups/` is ignored by git: it holds user data.
+
+To check any data file without changing it:
+
+```powershell
+python scripts/task_data.py check backups/tasks-YYYYMMDD-HHMMSS.json
+```
 
 ## 4. Rollback of the application
 
@@ -84,11 +90,16 @@ Rolling back never rewrites `main` history. If the bad change must leave `main`,
 
 Use when the task file is damaged or lost.
 
-1. Keep the damaged file for analysis: `Rename-Item tasks.json tasks.damaged.json`.
-2. Copy the newest good backup back:
+1. Find the newest good backup:
    ```powershell
-   Copy-Item tasks.backup-YYYYMMDD-HHMMSS.json tasks.json
+   Get-ChildItem backups | Sort-Object Name
+   python scripts/task_data.py check backups/tasks-YYYYMMDD-HHMMSS.json
    ```
+2. Restore it:
+   ```powershell
+   python scripts/task_data.py restore backups/tasks-YYYYMMDD-HHMMSS.json tasks.json
+   ```
+   The damaged file is kept as `tasks.before-restore-<time>.json` for analysis. A backup that does not load is refused, and `tasks.json` is not touched.
 3. Start the application, load `tasks.json`, and compare the task list with what the user expects.
 4. Anything added after the backup is lost. Write down what is missing in the issue.
 

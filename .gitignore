@@ -13,3 +13,7 @@ env/
 *.log
 
 .env
+
+# Local data backups (scripts/task_data.py)
+backups/
+*.before-restore-*.json
