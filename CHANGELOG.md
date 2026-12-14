@@ -5,7 +5,7 @@ The Part I end state is tagged `baseline-part1`.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-11
+## [0.1.0] - 2026-12-14
 
 First SE II release: editing existing tasks, with tests and CI.
 
@@ -15,6 +15,7 @@ First SE II release: editing existing tasks, with tests and CI.
 - Automated tests with pytest: baseline (PR #20), editing contract C1–C11 (#17), requirements R1–R6 (#26), CLI (#27)
 - GitHub Actions running the tests on Python 3.11 and 3.14 for every pull request (PR #22)
 - Release and recovery runbook (PR #25) and the **Release feedback** issue template (PR #24)
+- Backup, check and restore script for task data, `scripts/task_data.py` (PR #52)
 
 ### Fixed
 - D5: task IDs no longer change after saving and loading (PR #11)
