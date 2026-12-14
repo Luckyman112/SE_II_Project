@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "title": "Купить хлеб",
+        "is_completed": true,
+        "priority": 2,
+        "type": "SimpleTask"
+    },
+    {
+        "id": 2,
+        "title": "Report",
+        "is_completed": false,
+        "priority": 1,
+        "type": "DeadlineTask",
+        "due_date": "2026-12-20 18:00"
+    },
+    {
+        "id": 3,
+        "title": "Backup",
+        "is_completed": false,
+        "priority": 3,
+        "type": "RecurringTask",
+        "interval_days": 7,
+        "next_run": "2026-12-08"
+    }
+]
