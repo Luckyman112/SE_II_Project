@@ -7,7 +7,7 @@ from strategies.sort_by_name import SortByName
 from strategies.sort_by_priority import SortByPriority
 from strategies.sort_by_date import SortByDate
 from models.deadline_task import DeadlineTask
-from models.errors import TaskNotFoundError, ValidationError
+from models.errors import DataFileError, TaskNotFoundError, ValidationError
 
 DATE_FORMAT = "%Y-%m-%d %H:%M"
 
@@ -61,6 +61,20 @@ def edit_task_cli(manager: TaskManager, read=input, write=print) -> None:
         write(str(e))
         return
     write(f"Task #{task_id} updated.")
+
+
+def load_tasks_cli(manager: TaskManager, read=input, write=print) -> None:
+    """Menu item 9. If the file cannot be loaded, the current tasks stay as they are."""
+    fname = read("Имя файла для загрузки: ").strip()
+    try:
+        manager.load_from_file(fname)
+    except DataFileError as e:
+        write(f"Cannot load {fname}: {e}")
+        return
+    except OSError:
+        write(f"Cannot open file '{fname}'.")
+        return
+    write(f"\nЗадачи загружены из {fname}.\n")
 
 
 def print_menu():
@@ -162,10 +176,7 @@ def main():
             print(f"Задачи сохранены в {fname}.\n")
 
         elif choice == "9":
-            fname = input("Имя файла для загрузки: ").strip()
-            manager.load_from_file(fname)
-            print()
-            print(f"Задачи загружены из {fname}.\n")
+            load_tasks_cli(manager)
 
         elif choice == "10":
             edit_task_cli(manager)
