@@ -12,6 +12,17 @@ from models.errors import TaskNotFoundError, ValidationError
 DATE_FORMAT = "%Y-%m-%d %H:%M"
 
 
+def show_tasks_to_choose(manager: TaskManager, only_open: bool, write=print) -> bool:
+    """List the tasks with their IDs before an ID is asked (ADR 002). Returns False if there are none."""
+    tasks = [t for t in manager.get_all_tasks() if not (only_open and t.is_completed())]
+    if not tasks:
+        write("Нет открытых задач." if only_open else "Нет задач.")
+        return False
+    for t in tasks:
+        write(t.get_info())
+    return True
+
+
 def edit_task_cli(manager: TaskManager, read=input, write=print) -> None:
     """Menu item 10. Flow: docs/ui/edit-task-flow.md. Validation lives in TaskManager.edit_task."""
     raw_id = read("Task ID: ").strip()
@@ -127,12 +138,16 @@ def main():
             manager.list_tasks()
 
         elif choice == "5":
+            if not show_tasks_to_choose(manager, only_open=True):
+                continue
             tid = int(input("ID задачи для отметки выполненной: ").strip())
             ok = manager.mark_task_completed(tid)
             print()
             print("Задача помечена как выполненная." if ok else "Задача не найдена или уже выполнена.", "\n")
 
         elif choice == "6":
+            if not show_tasks_to_choose(manager, only_open=False):
+                continue
             tid = int(input("ID задачи для удаления: ").strip())
             ok = manager.remove_task(tid)
             print()
@@ -168,7 +183,8 @@ def main():
             print(f"Задачи загружены из {fname}.\n")
 
         elif choice == "10":
-            edit_task_cli(manager)
+            if show_tasks_to_choose(manager, only_open=True):
+                edit_task_cli(manager)
             print()
 
         elif choice == "0":
