@@ -5,6 +5,7 @@ from models.itask import ITask
 from models.simple_task import SimpleTask
 from models.deadline_task import DeadlineTask
 from models.recurring_task import RecurringTask
+from models.errors import DataFileError
 from models.task import Task
 from datetime import datetime
 
@@ -34,9 +35,19 @@ class FileStorageManager:
             json.dump(data, f, ensure_ascii=False, indent=4)
 
     def load(self, filename: str) -> List[ITask]:
+        """Load tasks. The file can be edited by anyone, so its content is checked first.
+
+        Raises:
+            OSError: the file is missing or cannot be read.
+            DataFileError: the content is not valid task data. Nothing is loaded.
+        """
         tasks = []
         with open(filename, "r", encoding="utf-8") as f:
-            data = json.load(f)
+            try:
+                data = json.load(f)
+            except (ValueError, RecursionError) as e:
+                raise DataFileError("The file is not valid JSON.") from e
+        self._check_content(data)
         # First decide which saved IDs are kept, so that tasks needing a new ID
         # can never receive one that a later task in the file already uses.
         used_ids = set()
@@ -60,6 +71,39 @@ class FileStorageManager:
                 t.restore_completed(item["is_completed"])
                 tasks.append(t)
         return tasks
+
+    @staticmethod
+    def _check_content(data) -> None:
+        """Raise DataFileError at the first invalid task. See docs/architecture/trust_boundary.md."""
+        if not isinstance(data, list):
+            raise DataFileError("The file must contain a list of tasks.")
+
+        def is_int(value) -> bool:
+            return isinstance(value, int) and not isinstance(value, bool)
+
+        def is_date(value, date_format: str) -> bool:
+            try:
+                datetime.strptime(value, date_format)
+            except (TypeError, ValueError):
+                return False
+            return True
+
+        for number, item in enumerate(data, start=1):
+            def require(ok: bool, problem: str) -> None:
+                if not ok:
+                    raise DataFileError(f"Task {number} in the file: {problem}")
+
+            require(isinstance(item, dict), "must be an object.")
+            ttype = item.get("type")
+            require(ttype in ("SimpleTask", "DeadlineTask", "RecurringTask"), "unknown task type.")
+            require(isinstance(item.get("title"), str), "title must be text.")
+            require(is_int(item.get("priority")), "priority must be a whole number.")
+            require(isinstance(item.get("is_completed"), bool), "is_completed must be true or false.")
+            if ttype == "DeadlineTask":
+                require(is_date(item.get("due_date"), "%Y-%m-%d %H:%M"), "due_date must be YYYY-MM-DD HH:MM.")
+            elif ttype == "RecurringTask":
+                require(is_int(item.get("interval_days")), "interval_days must be a whole number.")
+                require(is_date(item.get("next_run"), "%Y-%m-%d"), "next_run must be YYYY-MM-DD.")
 
     @staticmethod
     def _stored_id(item: dict, used_ids: set) -> int | None:
