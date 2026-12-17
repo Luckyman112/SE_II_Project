@@ -46,7 +46,7 @@ def edit_task_cli(manager: TaskManager, read=input, write=print) -> None:
     if title:
         changes["title"] = title
 
-    priority = read(f"Priority [{getattr(task, '_priority', 1)}]: ").strip()
+    priority = read(f"Priority (1 = highest) [{task.get_priority()}]: ").strip()
     if priority:
         try:
             changes["priority"] = int(priority)
