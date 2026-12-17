@@ -1,0 +1,22 @@
+name: PR check
+
+# Runs on every pull request, whatever its base branch, so a PR against the wrong branch is caught too.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  pr-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Check base branch and description
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.txt"
+          python scripts/check_pr.py --base "$BASE" --body-file "$RUNNER_TEMP/body.txt"
