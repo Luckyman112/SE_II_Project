@@ -5,6 +5,28 @@ The Part I end state is tagged `baseline-part1`.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+Improvement chosen from v0.1.0 feedback, safer loading of task files, and more tests.
+
+### Added
+- The CLI lists the tasks with their IDs before asking for an ID in "complete", "delete" and "edit" (ADR 002, PR #61, PR #63). Chosen from v0.1.0 feedback (#58, #59, #60)
+- Tests: state invariants over every sequence of 4 operations (PR #56), Streamlit edit form (PR #62), files from Part I and v0.1.0 (PR #65), the CLI end to end with a real file (PR #65)
+
+### Fixed
+- D2: a missing or empty file name no longer crashes the CLI when loading (PR #64)
+
+### Changed
+- Task files are checked when loaded. Invalid content gives a clear error and the current tasks stay; unknown task types are no longer dropped silently (PR #64)
+
+### Known issues
+- D1, D3: wrong input when creating a task, and a non-UTF-8 console, still crash the CLI
+- D4: task description is not saved
+- D6, D7: the Streamlit UI does not save tasks, has no delete and no sort by due date
+
+### Data compatibility
+The file format is unchanged. v0.2.0 loads files from Part I and v0.1.0, and v0.1.0 loads files written by v0.2.0.
+
 ## [0.1.0] - 2026-12-14
 
 First SE II release: editing existing tasks, with tests and CI.

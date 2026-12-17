@@ -37,19 +37,25 @@ Goal: test the H2 increment against requirement-derived expectations, check test
 
 ## H4: Feedback, State and Integration Assurance
 
-Goal: one improvement chosen from H3 feedback, a verified state invariant, and compatibility with earlier `tasks.json` files.
-
-Details are planned after the H3 feedback is in.
+- [x] Feedback summary and improvement chosen in ADR 002 (#30, #31, PR #61)
+- [x] List tasks with their IDs before asking for an ID (#32, PR #63): Jevgenijs
+- [x] Streamlit edit form tests, gap from the H3 report (#57, PR #62): Jevgenijs
+- [x] State invariant tests (#33, PR #56): Andris
+- [x] Compatibility with Part I and v0.1.0 files, end-to-end CLI test (#34, #35, PR #65): Aleksandrs
 
 ## H5: Operational Release and Recovery
 
-Goal: operational release, acceptance and trust boundary, application rollback and data restoration in an isolated environment.
-
-Owner: Sergejs (release and recovery), with the whole team for acceptance.
+- [x] Backup and restore script (#36, PR #52): Aleksandrs
+- [x] Trust boundary: validate loaded files (#37, PR #64): Aleksandrs
+- [ ] Release `v0.2.0` and acceptance against R1–R8 and ADR 002 (#38): Sergejs
+- [ ] Rollback and data restoration drill in an isolated environment (#39): Jevgenijs
 
 ## H6: Maintenance, Handover and Retirement
 
-Goal: one small change after H5, regression and handover check, retire an old test target while keeping history and data, one evidence-based improvement.
+- [ ] Small change after the H5 release (#40): Aleksandrs
+- [ ] Regression check and handover document (#41): Sergejs
+- [ ] Retire an old test target, keeping history and data (#42): Andris
+- [ ] One evidence-based improvement (#43): Sergejs
 
 ## Candidate backlog (not scheduled)
 
