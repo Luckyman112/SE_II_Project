@@ -17,3 +17,6 @@ env/
 # Local data backups (scripts/task_data.py)
 backups/
 *.before-restore-*.json
+
+# The user's own task file (the Part I sample is kept in tests/data, see #42)
+/tasks.json
