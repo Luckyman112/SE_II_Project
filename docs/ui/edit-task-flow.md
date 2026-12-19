@@ -19,7 +19,7 @@ Flow:
 2. For each editable field the current value is shown. Pressing Enter keeps it:
    ```
    Title [Buy milk]:
-   Priority [2]:
+   Priority (1 = highest) [2]:
    Due date (YYYY-MM-DD HH:MM) [2026-12-20 18:00]:   ← deadline tasks only
    ```
 3. Result:

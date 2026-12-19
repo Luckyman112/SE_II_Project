@@ -60,7 +60,7 @@ with st.sidebar:
 def render_edit_form(task) -> None:
     """Edit form for one open task. Flow: docs/ui/edit-task-flow.md."""
     tid = task.get_id()
-    current_priority = getattr(task, "_priority", 2)
+    current_priority = task.get_priority()
     # Priorities above 3 (possible from the CLI) are shown as Low and only change if the user picks another value.
     current_label = PRIORITY_LABELS.get(current_priority, "Low")
 

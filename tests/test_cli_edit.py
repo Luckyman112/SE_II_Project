@@ -50,7 +50,7 @@ def test_prompts_show_current_values(manager):
     assert prompts == [
         "Task ID: ",
         "Title [Report]: ",
-        "Priority [1]: ",
+        "Priority (1 = highest) [1]: ",
         "Due date (YYYY-MM-DD HH:MM) [2026-12-20 18:00]: ",
     ]
 
