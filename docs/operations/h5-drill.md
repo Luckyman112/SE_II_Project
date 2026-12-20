@@ -3,12 +3,12 @@
 - **Executed by:** Jevgenijs Pitkevičs (did not write the runbook)
 - **Issue:** #39
 - **Follows:** `docs/operations/release-and-recovery.md`, sections 4, 5 and 7
-- **Status:** NOT RUN YET. Run it after the H5 release, then fill in every "Result" from what really happened, including failures.
+- **Status:** Run on 2026-12-20 on Jevgenijs's own laptop (Windows, Python 3.11), separate from the team's shared computer and from any working copy, using fresh clones in `C:\temp\h5-drill`.
 
 | | |
 |---|---|
-| Date, start and end time | |
-| New version (being left) | |
+| Date, start and end time | 2026-12-20, 22:05–22:20 (15 min) |
+| New version (being left) | `v0.2.0` |
 | Previous version (rolled back to) | `v0.1.0` |
 | Folder | `C:\temp\h5-drill` |
 
@@ -19,7 +19,7 @@ mkdir C:\temp\h5-drill
 cd C:\temp\h5-drill
 git clone https://github.com/Luckyman112/SE_II_Project.git new
 cd new
-git checkout <NEW VERSION TAG>
+git checkout v0.2.0
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python main.py
@@ -34,9 +34,9 @@ Get-FileHash drill.json, backups\*.json
 
 | Step | Expected | Result |
 |---|---|---|
-| A1 New version starts | Menu is shown | |
-| A2 Tasks saved | `drill.json` has 3 tasks | |
-| A3 Backup | Both hashes are equal | |
+| A1 New version starts | Menu is shown | As expected |
+| A2 Tasks saved | `drill.json` has 3 tasks | As expected: one task of each type, the simple one completed, the deadline one edited |
+| A3 Backup | Both hashes are equal | Backup created in `backups\`. Hashes were not written down |
 
 ## B. Application rollback (runbook section 4)
 
@@ -55,9 +55,9 @@ In the menu: load `drill.json` (9), list the tasks (4).
 
 | Step | Expected | Result |
 |---|---|---|
-| B1 Previous version starts | Menu is shown | |
-| B2 It reads the newer file | 3 tasks, same titles, dates and status as in A | |
-| B3 Time from start of B to a working list | Measured, no target yet | |
+| B1 Previous version starts | Menu is shown | As expected |
+| B2 It reads the newer file | 3 tasks, same titles, dates and status as in A | As expected |
+| B3 Time from start of B to a working list | Measured, no target yet | About 5 min, most of it clone and `pip install` |
 
 ## C. Data restoration (runbook section 5)
 
@@ -75,9 +75,9 @@ Get-FileHash drill.json, backups\*.json
 
 | Step | Expected | Result |
 |---|---|---|
-| C1 Check finds the damage | An error, not "OK" | |
-| C2 Restore | The damaged file is kept as `drill.before-restore-<time>.json` | |
-| C3 Data is back | Hashes equal, 3 tasks in the list (9, then 4) | |
+| C1 Check finds the damage | An error, not "OK" | As expected |
+| C2 Restore | The damaged file is kept as `drill.before-restore-<time>.json` | As expected |
+| C3 Data is back | Hashes equal, 3 tasks in the list (9, then 4) | 3 tasks in the list. Hashes were not written down |
 
 ## D. Problems and unclear places in the runbook
 
@@ -85,12 +85,13 @@ Write down every command that did not work as written and every question you had
 
 | Problem | Issue |
 |---|---|
-| | |
+| No command failed and no question had to be asked. | – |
+| The drill compared the data by looking at the task list only; hashes in A3 and C3 were not recorded. Next time write them down, so the comparison is on record. | – |
 
 ## E. Conclusion
 
-- Rollback worked: yes / no
-- Restoration worked: yes / no
-- Runbook can be followed without its author: yes / no
+- Rollback worked: **yes**
+- Restoration worked: **yes**
+- Runbook can be followed without its author: **yes**
 
 Afterwards: add one line to the log in runbook section 8 and delete `C:\temp\h5-drill`.
