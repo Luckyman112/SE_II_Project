@@ -1,8 +1,8 @@
 # Acceptance Check: v0.2.0
 
 - **Issue:** #38
-- **Run by / date:** FILL IN
-- **Commit:** FILL IN (`git rev-parse --short v0.2.0`)
+- **Run by / date:** Sergejs Kravecs, 2026-12-20
+- **Commit:** `060d52e` (tag `v0.2.0`)
 
 Acceptance has two parts. Most requirements are already checked by automated tests on every PR; running them on the released tag shows they hold for this exact version. A short manual check then confirms what tests cannot see: that a person can actually use the program.
 
@@ -14,7 +14,7 @@ C:\temp\release-v020\Scripts\python -m pytest -q
 git checkout main
 ```
 
-**Result:** | 2026-12-17 | Release and acceptance (section 2) | `v0.2.0` | Sergejs | Accepted, see docs/operations/acceptance-v0.2.0.md (#38) | `157 passed, 1 xfailed`
+**Result:** `156 passed, 1 xfailed` (Python 3.11, clean checkout of the tag). The one expected failure is D4 (description is not saved), a known issue.
 
 | Req | What is checked | Automated tests |
 |---|---|---|
@@ -36,10 +36,12 @@ Run the released version as a user: `C:\temp\release-v020\Scripts\python main.py
 
 | # | Do | Expected | Result |
 |---|---|---|---|
-| M1 | CLI: create a task (1), edit it (10): change the title | The task list is shown before the ID is asked; "Task #1 updated." | FILL IN |
-| M2 | CLI: save (8) as `acc.json`, exit (0), start again, load (9) `acc.json`, list (4) | The edited title is still there | FILL IN |
-| M3 | Streamlit: create a task, Edit, clear the title, Save | "Title cannot be empty." and the task is unchanged | FILL IN |
+| M1 | CLI: create a task (1), edit it (10): change the title | The task list is shown before the ID is asked; "Task #1 updated." | OK |
+| M2 | CLI: save (8) as `acc.json`, exit (0), start again, load (9) `acc.json`, list (4) | The edited title is still there | OK |
+| M3 | Streamlit: create a task, Edit, clear the title, Save | "Title cannot be empty." and the task is unchanged | OK |
 
 ## Decision
 
-FILL IN: accepted or rejected, by whom, and the known issues accepted with this release (see `CHANGELOG.md`, "Known issues").
+**Accepted** by Sergejs Kravecs on 2026-12-20. All automated checks pass on the tag and M1–M3 behave as expected.
+
+Accepted with the known issues listed in `CHANGELOG.md` for 0.2.0: D1 and D3 (wrong input when creating a task and a non-UTF-8 console still crash the CLI), D4 (description is not saved), D6 and D7 (the Streamlit UI does not save tasks, has no delete and no sort by due date). None of them affects editing, which is what this release delivers.

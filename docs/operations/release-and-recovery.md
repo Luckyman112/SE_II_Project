@@ -118,3 +118,4 @@ For H5 the rollback (§4) and restoration (§5) are executed in a folder outside
 | Date | What | Version | Run by | Result / link |
 |---|---|---|---|---|
 | 2026-12-14 | Release (section 2) | `v0.1.0` | Sergejs | Tests passed in a clean Python 3.11 environment, Streamlit create and edit checked by hand (#29). [Release](https://github.com/Luckyman112/SE_II_Project/releases/tag/v0.1.0) |
+| 2026-12-20 | Release and acceptance (section 2) | `v0.2.0` | Sergejs | Accepted, see docs/operations/acceptance-v0.2.0.md (#38) |
