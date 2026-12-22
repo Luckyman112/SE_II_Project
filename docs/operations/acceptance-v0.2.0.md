@@ -14,7 +14,7 @@ C:\temp\release-v020\Scripts\python -m pytest -q
 git checkout main
 ```
 
-**Result:** `156 passed, 1 xfailed` (Python 3.11, clean checkout of the tag). The one expected failure is D4 (description is not saved), a known issue.
+**Result:** `156 passed, 1 xfailed` (Python 3.11, clean checkout of the tag). Sergejs ran the command; its output was not kept, so the number was taken from a second run of the same command on the same tag. The one expected failure is D4 (description is not saved), a known issue.
 
 | Req | What is checked | Automated tests |
 |---|---|---|
