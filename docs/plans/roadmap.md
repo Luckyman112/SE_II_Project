@@ -47,19 +47,18 @@ Goal: test the H2 increment against requirement-derived expectations, check test
 
 - [x] Backup and restore script (#36, PR #52): Aleksandrs
 - [x] Trust boundary: validate loaded files (#37, PR #64): Aleksandrs
-- [ ] Release `v0.2.0` and acceptance against R1–R8 and ADR 002 (#38): Sergejs
-- [ ] Rollback and data restoration drill in an isolated environment (#39): Jevgenijs
+- [x] Release `v0.2.0` and acceptance against R1–R8 and ADR 002 (#38, PR #66, PR #70): Sergejs
+- [x] Rollback and data restoration drill in an isolated environment (#39, PR #71): Jevgenijs
 
 ## H6: Maintenance, Handover and Retirement
 
-- [ ] Small change after the H5 release (#40): Aleksandrs
-- [ ] Regression check and handover document (#41): Sergejs
-- [ ] Retire an old test target, keeping history and data (#42): Andris
-- [ ] One evidence-based improvement (#43): Sergejs
+- [x] Small change after the H5 release (#40, PR #67): Aleksandrs
+- [x] Regression check and handover document (#41, PR #72): Sergejs
+- [x] Retire an old test target, keeping history and data (#42, PR #69): Andris
+- [x] One evidence-based improvement (#43, PR #68): Sergejs
 
 ## Candidate backlog (not scheduled)
 
 - D1–D3: input and console crashes in the CLI
 - D4: description lost on save
 - D6, D7: Streamlit persistence, delete and date sort
-- D10: replace committed `tasks.json` with a synthetic fixture

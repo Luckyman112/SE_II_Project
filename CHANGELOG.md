@@ -5,6 +5,14 @@ The Part I end state is tagged `baseline-part1`.
 
 ## [Unreleased]
 
+### Changed
+- The CLI edit prompt explains the priority scale: "Priority (1 = highest)" (PR #67, feedback #60)
+- D10: the Part I sample `tasks.json` is no longer in the repository root; it is kept as `tests/data/tasks-part1-sample.json` and `/tasks.json` is git-ignored (PR #69)
+
+### Added
+- Every pull request is checked for the base branch, a linked issue and leftover placeholders (`scripts/check_pr.py`, PR #68)
+- Handover document with a regression check (`docs/HANDOVER.md`, PR #72)
+
 ## [0.2.0] - 2026-12-16
 
 Improvement chosen from v0.1.0 feedback, safer loading of task files, and more tests.
